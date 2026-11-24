@@ -1872,6 +1872,22 @@ footer {
     font-weight: bold;
     color: #cc5500;
 }
+
+/* HTML slogan snippet: show only the "pill" part here, on one line. */
+.checkout-product-selector .product-slogan .corner {
+    display: none;
+}
+
+.checkout-product-selector .product-slogan small {
+    font-size: 0.85em;
+    color: #5a3a1a;
+    margin-right: 4px;
+}
+
+.checkout-product-selector .product-slogan b,
+.checkout-product-selector .product-slogan strong {
+    color: #c4122a;
+}
 .checkout-product-selector label:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);

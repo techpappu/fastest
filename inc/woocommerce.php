@@ -155,6 +155,42 @@ if ( ! function_exists( 'fastest_woocommerce_loop_card_link' ) ) {
 	}
 }
 
+if ( ! function_exists( 'fastest_woocommerce_slogan_html' ) ) {
+	/**
+	 * Product slogan markup with the amount split from the label, so each can be styled.
+	 *
+	 * "সাশ্রয় ১২৮ টাকা" → <small label>সাশ্রয়</small> + <big amount>১২৮ টাকা</big>.
+	 * Recognises Bangla or Latin digits with an optional ৳ / Tk / টাকা / /- around them.
+	 * A slogan without a number is printed as a single label.
+	 *
+	 * @param string $slogan Raw slogan.
+	 * @return string Escaped HTML.
+	 */
+	function fastest_woocommerce_slogan_html( $slogan ) {
+		// HTML snippet from the admin field: output as-is (whitelisted tags only), CSS does the styling.
+		if ( false !== strpos( $slogan, '<' ) ) {
+			return fastest_slogan_kses( $slogan );
+		}
+
+		$pattern = '/(?:৳|tk\.?|টাকা)?\s*[0-9০-৯][0-9০-৯,.]*\s*(?:৳|টাকা|taka|tk\.?|\/-)?/iu';
+
+		if ( ! preg_match( $pattern, $slogan, $match ) ) {
+			return '<span class="fastest-slogan__label">' . esc_html( $slogan ) . '</span>';
+		}
+
+		$amount = trim( $match[0] );
+		$label  = trim( preg_replace( '/\s+/u', ' ', str_replace( $match[0], ' ', $slogan ) ) );
+
+		$html = '';
+		if ( '' !== $label ) {
+			$html .= '<span class="fastest-slogan__label">' . esc_html( $label ) . '</span>';
+		}
+		$html .= '<span class="fastest-slogan__amount">' . esc_html( $amount ) . '</span>';
+
+		return $html;
+	}
+}
+
 if ( ! function_exists( 'fastest_woocommerce_discount_percent' ) ) {
 	/**
 	 * Discount percentage for a product on sale (largest discount for variable products).

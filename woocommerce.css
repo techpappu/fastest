@@ -221,6 +221,142 @@ ul.products li.product .onsale {
 	border-radius: var(--fc-radius-inner) 0 var(--fc-radius-inner) 0;
 }
 
+/* Product slogan — corner ribbon on the image */
+ul.products li.product .fastest-card__ribbon {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 2;
+	max-width: 68%;
+	padding: 6px 10px 6px 16px;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1.15;
+	text-align: right;
+	color: #ffe27a;
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+	background: linear-gradient(135deg, #e3142f 0%, #b30f24 60%, #8a0a1a 100%);
+	border-bottom-left-radius: var(--fc-radius-inner);
+	clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+	box-shadow: 0 4px 10px rgba(138, 10, 26, 0.35);
+	pointer-events: none;
+	overflow-wrap: anywhere;
+}
+
+/* Product slogan — "Title | pill" row under the image */
+ul.products li.product .fastest-card__headline {
+	/* Takes over the title's job of pushing price + button to the bottom. */
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+ul.products li.product .fastest-card__headline .woocommerce-loop-product__title {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+ul.products li.product .fastest-card__slogan {
+	position: relative;
+	flex: 0 1 auto;
+	max-width: 58%;
+	margin-left: 8px;
+	padding: 5px 9px;
+	font-size: 12px;
+	font-weight: 800;
+	line-height: 1.25;
+	text-align: center;
+	color: #a3101f;
+	background: linear-gradient(180deg, #fff1bf 0%, #ffd766 100%);
+	border: 1px solid #f2c046;
+	border-radius: 10px;
+	box-shadow: 0 2px 6px rgba(232, 160, 32, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+	overflow-wrap: anywhere;
+}
+
+/* Slogan parts: small label on top, big amount below (ribbon + pill) */
+ul.products li.product .fastest-card__ribbon,
+ul.products li.product .fastest-card__slogan {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+/*
+ * HTML snippet support (admin "Product Slogan" field):
+ *   <span class="corner">…</span>  → only in the image ribbon
+ *   <span class="pill">…</span>    → only beside the title
+ *   <small> = small label, <b>/<strong> = big amount
+ */
+ul.products li.product .fastest-card__ribbon .pill,
+ul.products li.product .fastest-card__slogan .corner {
+	display: none;
+}
+
+ul.products li.product .fastest-card__ribbon .corner,
+ul.products li.product .fastest-card__slogan .pill {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+ul.products li.product .fastest-slogan__label,
+ul.products li.product .fastest-slogan__amount,
+ul.products li.product :is(.fastest-card__ribbon, .fastest-card__slogan) :is(small, b, strong) {
+	display: block;
+	max-width: 100%;
+}
+
+ul.products li.product .fastest-slogan__label,
+ul.products li.product :is(.fastest-card__ribbon, .fastest-card__slogan) small {
+	font-size: 0.8em;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+ul.products li.product .fastest-slogan__amount,
+ul.products li.product :is(.fastest-card__ribbon, .fastest-card__slogan) :is(b, strong) {
+	font-size: 1.35em;
+	font-weight: 900;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+/* Ribbon: white label, gold amount */
+ul.products li.product .fastest-card__ribbon :is(.fastest-slogan__label, small) {
+	color: #fff;
+}
+
+ul.products li.product .fastest-card__ribbon :is(.fastest-slogan__amount, b, strong) {
+	color: #ffd84d;
+}
+
+/* Pill: dark label, red amount */
+ul.products li.product .fastest-card__slogan :is(.fastest-slogan__label, small) {
+	color: #3a2410;
+}
+
+ul.products li.product .fastest-card__slogan :is(.fastest-slogan__amount, b, strong) {
+	color: #c4122a;
+}
+
+/* Thin divider between title and pill */
+ul.products li.product .fastest-card__slogan::before {
+	content: "";
+	position: absolute;
+	top: 15%;
+	bottom: 15%;
+	left: -9px;
+	width: 1.5px;
+	background: rgba(42, 26, 18, 0.35);
+	border-radius: 2px;
+}
+
 /* Body */
 ul.products li.product .fastest-card__body {
 	display: flex;
@@ -432,6 +568,48 @@ ul.products li.product.outofstock img {
 
 	ul.products li.product .onsale {
 		font-size: 11px;
+	}
+
+	ul.products li.product .fastest-card__ribbon {
+		max-width: 72%;
+		padding: 4px 7px 4px 12px;
+		font-size: 12px;
+		clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%);
+	}
+
+	ul.products li.product .fastest-card__headline {
+		gap: 6px;
+	}
+
+	ul.products li.product .fastest-card__slogan {
+		max-width: 60%;
+		margin-left: 6px;
+		padding: 4px 6px;
+		font-size: 12px;
+		border-radius: 8px;
+	}
+
+	ul.products li.product .fastest-card__slogan::before {
+		left: -7px;
+	}
+}
+
+/* Very narrow phones: stack title over the pill so neither gets crushed. */
+@media screen and (max-width: 359px) {
+
+	ul.products li.product .fastest-card__headline {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+	}
+
+	ul.products li.product .fastest-card__slogan {
+		max-width: none;
+		margin-left: 0;
+	}
+
+	ul.products li.product .fastest-card__slogan::before {
+		content: none;
 	}
 }
 

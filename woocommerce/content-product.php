@@ -22,8 +22,11 @@ if ( ! is_a( $product, WC_Product::class ) || ! $product->is_visible() ) {
 
 // Image + title link to the same place as the buy-now button (checkout), not the single product page.
 $fastest_permalink = fastest_woocommerce_loop_card_link( $product );
+
+// Optional "Product Slogan" (General tab, see functions.php) → corner ribbon + pill beside the title.
+$fastest_slogan = trim( (string) $product->get_meta( '_product_slogan' ) );
 ?>
-<li <?php wc_product_class( 'fastest-card', $product ); ?>>
+<li <?php wc_product_class( $fastest_slogan ? 'fastest-card has-slogan' : 'fastest-card', $product ); ?>>
 	<?php
 	/**
 	 * Hook: woocommerce_before_shop_loop_item.
@@ -44,9 +47,15 @@ $fastest_permalink = fastest_woocommerce_loop_card_link( $product );
 			do_action( 'woocommerce_before_shop_loop_item_title' );
 			?>
 		</a>
+		<?php if ( $fastest_slogan ) : ?>
+			<span class="fastest-card__ribbon" aria-hidden="true"><?php echo fastest_woocommerce_slogan_html( $fastest_slogan ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></span>
+		<?php endif; ?>
 	</div>
 
 	<div class="fastest-card__body">
+		<?php if ( $fastest_slogan ) : ?>
+			<div class="fastest-card__headline">
+		<?php endif; ?>
 		<?php
 		/**
 		 * Hook: woocommerce_shop_loop_item_title.
@@ -54,6 +63,12 @@ $fastest_permalink = fastest_woocommerce_loop_card_link( $product );
 		 * @hooked fastest_woocommerce_loop_product_title - 10
 		 */
 		do_action( 'woocommerce_shop_loop_item_title' );
+		?>
+		<?php if ( $fastest_slogan ) : ?>
+				<span class="fastest-card__slogan"><?php echo fastest_woocommerce_slogan_html( $fastest_slogan ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?></span>
+			</div>
+		<?php endif; ?>
+		<?php
 
 		/**
 		 * Hook: woocommerce_after_shop_loop_item_title.

@@ -10,7 +10,7 @@
 
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.12');
+	define('_S_VERSION', '1.1.13');
 }
 
 /**
@@ -391,9 +391,9 @@ add_shortcode('cartflow-custom', function ($atts) {
 
 				<?php foreach ($product_ids as $pid):
 					$product = wc_get_product($pid);
-					$slogan = $product->get_meta('_product_slogan');
 					if (!$product)
 						continue;
+					$slogan = $product->get_meta('_product_slogan');
 					?>
 					<label>
 						<input type="radio" name="checkout_product" value="<?php echo esc_attr($pid); ?>" <?php checked($pid, $default_id); ?>>
@@ -402,7 +402,7 @@ add_shortcode('cartflow-custom', function ($atts) {
 						</div>
 						<span>
 							<p><?php echo esc_html($product->get_name()); ?></p>
-							<p class="product-slogan"><?php echo esc_html($slogan); ?></p>
+							<p class="product-slogan"><?php echo fastest_slogan_kses($slogan); ?></p>
 						</span>
 						<span style="text-align:right;">
 							<?php
@@ -548,22 +548,52 @@ add_action('woocommerce_product_options_general_product_data', 'add_product_slog
 function add_product_slogan_field()
 {
 
-	woocommerce_wp_text_input(
+	woocommerce_wp_textarea_input(
 		array(
 			'id' => '_product_slogan',
 			'label' => __('Product Slogan', 'woocommerce'),
-			'placeholder' => 'Short product slogan',
+			'placeholder' => '<span class="corner"><small>সাশ্রয়</small><b>৳৫৫০</b></span><span class="pill"><small>এতে সাশ্রয় হবে</small><b>৳৫৫০</b></span>',
+			'rows' => 3,
 			'desc_tip' => true,
-			'description' => __('Enter a short slogan for this product.', 'woocommerce')
+			'description' => __('Plain text, or HTML: <small> = small label, <b> = big amount. Wrap in <span class="corner"> (image ribbon) and <span class="pill"> (beside title) to give each its own text.', 'woocommerce')
 		)
 	);
 }
 add_action('woocommerce_process_product_meta', 'save_product_slogan_field');
 
+/**
+ * Tags allowed in the Product Slogan field.
+ *
+ * @return array
+ */
+function fastest_slogan_allowed_html()
+{
+	$attrs = array('class' => true);
+
+	return array(
+		'span' => $attrs,
+		'small' => $attrs,
+		'b' => $attrs,
+		'strong' => $attrs,
+		'br' => array(),
+	);
+}
+
+/**
+ * Sanitize slogan HTML for output.
+ *
+ * @param string $slogan Raw slogan.
+ * @return string
+ */
+function fastest_slogan_kses($slogan)
+{
+	return wp_kses((string) $slogan, fastest_slogan_allowed_html());
+}
+
 function save_product_slogan_field($post_id)
 {
 
-	$slogan = isset($_POST['_product_slogan']) ? sanitize_text_field($_POST['_product_slogan']) : '';
+	$slogan = isset($_POST['_product_slogan']) ? trim(fastest_slogan_kses(wp_unslash($_POST['_product_slogan']))) : '';
 
 	update_post_meta($post_id, '_product_slogan', $slogan);
 }
