@@ -1137,6 +1137,136 @@ form.woocommerce-checkout {
 	color: #333;
 }
 
+/* Shipping Methods Redesign */
+.shop_table tr.woocommerce-shipping-totals.shipping:has(input[type="hidden"][value^="free_shipping"]),
+.shop_table tr.woocommerce-shipping-totals.shipping:has(input[value^="free_shipping"]:checked) {
+	background: linear-gradient(90deg, #dcfce7 0%, #bbf7d0 100%);
+	border-left: 4px solid #16a34a;
+	border-bottom: 1px solid #86efac;
+}
+
+.shop_table tr.woocommerce-shipping-totals.shipping th {
+	vertical-align: middle;
+	padding: 14px 10px;
+}
+
+.shop_table tr.woocommerce-shipping-totals.shipping:has(input[type="hidden"][value^="free_shipping"]) th,
+.shop_table tr.woocommerce-shipping-totals.shipping:has(input[value^="free_shipping"]:checked) th {
+	color: #065f46;
+	font-weight: 700;
+	padding-left: 12px;
+}
+
+.shop_table tr.woocommerce-shipping-totals.shipping td {
+	text-align: left;
+	font-weight: 400;
+	padding: 14px 10px;
+}
+
+.shop_table #shipping_method {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.shop_table #shipping_method li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1.5px solid #e5e7eb;
+	border-radius: 8px;
+	background: #ffffff;
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.shop_table #shipping_method li:hover {
+	border-color: #cbd5e1;
+}
+
+.shop_table #shipping_method li input.shipping_method {
+	margin: 0;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	cursor: pointer;
+	accent-color: #FF8C00;
+}
+
+.shop_table #shipping_method li label {
+	position: static;
+	background: transparent;
+	padding: 0;
+	margin: 0;
+	flex: 1;
+	font-size: 14px;
+	font-weight: 500;
+	color: #333;
+	cursor: pointer;
+	line-height: 1.4;
+}
+
+.shop_table #shipping_method li label .woocommerce-Price-amount {
+	font-weight: 700;
+	color: #111;
+	white-space: nowrap;
+}
+
+/* Selected Shipping Option */
+.shop_table #shipping_method li:has(input.shipping_method:checked) {
+	border-color: #FF8C00;
+	background: #fff7ed;
+}
+
+.shop_table #shipping_method li:has(input.shipping_method:checked) label {
+	color: #9a3412;
+	font-weight: 600;
+}
+
+/* Highlight Free Shipping Method (Radio) */
+.shop_table #shipping_method li:has(input[value^="free_shipping"]) {
+	border-color: #86efac;
+	background: #ecfdf5;
+}
+
+.shop_table #shipping_method li:has(input[value^="free_shipping"]) input.shipping_method {
+	accent-color: #16a34a;
+}
+
+.shop_table #shipping_method li:has(input[value^="free_shipping"]) label {
+	color: #065f46;
+	font-weight: 700;
+}
+
+.shop_table #shipping_method li:has(input[value^="free_shipping"]:checked) {
+	border-color: #16a34a;
+	background: #ffffff;
+	box-shadow: 0 2px 8px rgba(22, 163, 74, 0.2);
+}
+
+/* Single Free Shipping Badge (When only Free Shipping is active) */
+.shop_table #shipping_method li:has(input[type="hidden"][value^="free_shipping"]) {
+	border: none;
+	border-radius: 999px;
+	padding: 6px 14px;
+	width: fit-content;
+	margin-left: auto;
+	background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+	box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35);
+	cursor: default;
+}
+
+.shop_table #shipping_method li:has(input[type="hidden"][value^="free_shipping"]) label {
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 13px;
+	cursor: default;
+}
+
 /* Payment Methods */
 .wc_payment_methods {
 	list-style: none;
