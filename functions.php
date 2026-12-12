@@ -10,7 +10,7 @@
 
 if (!defined('_S_VERSION')) {
 	// Replace the version number of the theme on each release.
-	define('_S_VERSION', '1.1.3');
+	define('_S_VERSION', '1.1.14');
 }
 
 /**
@@ -394,9 +394,9 @@ add_shortcode('cartflow-custom', function ($atts) {
 
 				<?php foreach ($product_ids as $pid):
 					$product = wc_get_product($pid);
-					$slogan = $product->get_meta('_product_slogan');
 					if (!$product)
 						continue;
+					$slogan = $product->get_meta('_product_slogan');
 					?>
 					<label>
 						<input type="radio" name="checkout_product" value="<?php echo esc_attr($pid); ?>" <?php checked($pid, $default_id); ?>>
@@ -405,7 +405,7 @@ add_shortcode('cartflow-custom', function ($atts) {
 						</div>
 						<span>
 							<p><?php echo esc_html($product->get_name()); ?></p>
-							<p class="product-slogan"><?php echo esc_html($slogan); ?></p>
+							<p class="product-slogan"><?php echo fastest_slogan_kses($slogan); ?></p>
 						</span>
 						<span style="text-align:right;">
 							<?php
@@ -465,84 +465,138 @@ add_action('wp', function () {
 	WC()->cart->add_to_cart($default_product_id, 1);
 });
 
+/**
+ * Never cache pages that contain [cartflow-custom] (cart/checkout are per-visitor).
+ * Same effect as LiteSpeed's "Disable Cache" toggle, but automatic.
+ */
+function fastest_has_cartflow_shortcode($post)
+{
+	return $post instanceof WP_Post && has_shortcode($post->post_content, 'cartflow-custom');
+}
+
+// 1) Runtime: tell LiteSpeed (and other cache plugins) not to cache this response.
+add_action('wp', function () {
+	if (is_admin() || !is_singular() || !fastest_has_cartflow_shortcode(get_queried_object())) {
+		return;
+	}
+
+	do_action('litespeed_control_set_nocache', 'cartflow-custom shortcode page');
+
+	if (!defined('DONOTCACHEPAGE')) {
+		define('DONOTCACHEPAGE', true);
+	}
+	nocache_headers();
+}, 1);
+
+// 2) On save: switch on LiteSpeed's "Disable Cache" toggle (meta litespeed_no_cache)
+//    and purge any copy already cached. Priority 99 so it runs after LiteSpeed's own
+//    metabox save, which would otherwise reset the toggle to off.
+add_action('save_post', function ($post_id, $post) {
+	if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
+		return;
+	}
+
+	if (fastest_has_cartflow_shortcode($post)) {
+		update_post_meta($post_id, 'litespeed_no_cache', 1);
+		update_post_meta($post_id, '_fastest_auto_no_cache', 1);
+		do_action('litespeed_purge_post', $post_id);
+	} elseif (get_post_meta($post_id, '_fastest_auto_no_cache', true)) {
+		// Shortcode removed: undo only what we turned on automatically.
+		delete_post_meta($post_id, 'litespeed_no_cache');
+		delete_post_meta($post_id, '_fastest_auto_no_cache');
+	}
+}, 99, 2);
+
 add_filter('woocommerce_is_checkout', function ($is_checkout) {
 	return true;
 });
 
-add_action('woocommerce_before_thankyou', 'thankyou_video_with_sound_button', 5);
-function thankyou_video_with_sound_button($order_id)
+/**
+ * Because woocommerce_is_checkout is forced to true above, WooCommerce adds the
+ * "woocommerce-checkout" body class to EVERY page (cart, etc.). Use this class instead
+ * to style only real checkout pages: the WooCommerce checkout page (incl. thank-you)
+ * and any page containing [woocommerce_checkout] or [cartflow-custom].
+ */
+function fastest_is_checkout_page()
 {
-	?>
+	if (!function_exists('wc_get_page_id')) {
+		return false;
+	}
 
+	$post = get_queried_object();
 
-	<?php //include get_template_directory() . '/delivery-notice-thankyou.php'; 
-		?>
-	<br>
-	<!-- Video Thumbnail (Image) Section -->
-	<!-- <div class="youtube-thumbnail-container" id="youtube-thumbnail-container">
-		<img id="youtube-thumbnail" src="<?php echo get_template_directory_uri(); ?>/assets/images/imgi_2_poster-11-y.webp" alt="YouTube Video Thumbnail" />
-		<div class="play-button">
-			<img src="<?php echo get_template_directory_uri(); ?>/assets/images/play-button.webp" alt="Play YouTube Video">
-		</div>
-	</div> -->
-	<div class="youtube-thumbnail-container" id="youtube-thumbnail-container">
-		<iframe id="youtube-video" width="100%" height="360"
-			src="https://www.youtube.com/embed/uD6D2nx5BhA?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&hl=en&loop=1&color=white&enablejsapi=1"
-			frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen>
-		</iframe>
-	</div>
-	<script src="https://www.youtube.com/iframe_api"></script>
-
-	<script>
-		let player;
-
-		function onYouTubeIframeAPIReady() {
-			player = new YT.Player('youtube-video', {
-				events: {
-					onReady: onPlayerReady
-				}
-			});
-		}
-
-		function onPlayerReady(event) {
-			event.target.playVideo();
-
-			// Browser will usually ignore this
-			event.target.unMute();
-			event.target.setVolume(100);
-		}
-	</script>
-	<!-- Modal (Lightbox) Section with YouTube Video Embed -->
-	<div id="video-modal" class="video-modal">
-		<span class="close-modal">&times;</span>
-		<!-- YouTube Embed Video -->
-		<iframe id="youtube-video" width="640" height="360" frameborder="0"
-			allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-	</div>
-	<?php
+	return is_page(wc_get_page_id('checkout'))
+		|| ($post instanceof WP_Post && (
+			has_shortcode($post->post_content, 'woocommerce_checkout')
+			|| has_shortcode($post->post_content, 'cartflow-custom')
+		));
 }
+
+add_filter('body_class', function ($classes) {
+	if (fastest_is_checkout_page()) {
+		$classes[] = 'fastest-checkout';
+	}
+
+	return $classes;
+});
+
+/**
+ * Thank-you page: offer summary box (Customizer on/off) + order video.
+ * Settings/hook: inc/thankyou-page.php, markup: template-parts/thankyou/.
+ */
+require get_template_directory() . '/inc/thankyou-page.php';
 
 add_action('woocommerce_product_options_general_product_data', 'add_product_slogan_field');
 
 function add_product_slogan_field()
 {
 
-	woocommerce_wp_text_input(
+	woocommerce_wp_textarea_input(
 		array(
 			'id' => '_product_slogan',
 			'label' => __('Product Slogan', 'woocommerce'),
-			'placeholder' => 'Short product slogan',
+			'placeholder' => '<span class="corner"><small>সাশ্রয়</small><b>৳৫৫০</b></span><span class="pill"><small>এতে সাশ্রয় হবে</small><b>৳৫৫০</b></span>',
+			'rows' => 3,
 			'desc_tip' => true,
-			'description' => __('Enter a short slogan for this product.', 'woocommerce')
+			'description' => __('Plain text, or HTML: <small> = small label, <b> = big amount. Wrap in <span class="corner"> (image ribbon) and <span class="pill"> (beside title) to give each its own text.', 'woocommerce')
 		)
 	);
 }
 add_action('woocommerce_process_product_meta', 'save_product_slogan_field');
 
+/**
+ * Tags allowed in the Product Slogan field.
+ *
+ * @return array
+ */
+function fastest_slogan_allowed_html()
+{
+	$attrs = array('class' => true);
+
+	return array(
+		'span' => $attrs,
+		'small' => $attrs,
+		'b' => $attrs,
+		'strong' => $attrs,
+		'br' => array(),
+	);
+}
+
+/**
+ * Sanitize slogan HTML for output.
+ *
+ * @param string $slogan Raw slogan.
+ * @return string
+ */
+function fastest_slogan_kses($slogan)
+{
+	return wp_kses((string) $slogan, fastest_slogan_allowed_html());
+}
+
 function save_product_slogan_field($post_id)
 {
 
-	$slogan = isset($_POST['_product_slogan']) ? sanitize_text_field($_POST['_product_slogan']) : '';
+	$slogan = isset($_POST['_product_slogan']) ? trim(fastest_slogan_kses(wp_unslash($_POST['_product_slogan']))) : '';
 
 	update_post_meta($post_id, '_product_slogan', $slogan);
 }
