@@ -509,4 +509,4 @@ if (!function_exists('fastest_woocommerce_header_cart')) {
 	}
 }
 
-//require_once get_template_directory() . '/inc/order-status-shipped.php';
+require_once get_template_directory() . '/inc/order-status-shipped.php';
