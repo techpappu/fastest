@@ -41,12 +41,13 @@ get_header('custom');
 
 <section class="hero">
     <div class="hero-content">
-        <div class="logo">অর্ডার করতে সরাসরি কল করুন <br> <a href="tel:8809648110184">8809648110184</a></div>
+        <div class="logo">অর্ডার করতে সরাসরি কল করুন <br> <a href="tel:8809606992016">8809648110184</a></div>
         <div class="product-badge">Royal Honey</div>
         <h1 class="hero-title">রয়াল মধু</h1>
         <p class="hero-subtitle">সেরা মধুগুলোর সবচেয়ে শক্তিশালী কম্বিনেশন</p>
         <div class="product-image" style="background: #e44708; padding: 5px; border-radius: 10px;">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/royal-honey.webp" style="width:100%; height:auto;border-radius:5px;" alt="Royal Honey">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/royal-honey.webp"
+                style="width:100%; height:auto;border-radius:5px;" alt="Royal Honey">
         </div>
         <a href="#dp-order-now" class="cta-btn">অর্ডার করতে চাই</a>
     </div>
@@ -59,7 +60,8 @@ get_header('custom');
 <section class="trust-section">
     <h2 class="trust-title">সম্পূর্ণ ক্যাশ অন ডেলিভারি</h2>
     <p class="trust-text">
-        বিশেষ সময়ের জন্য কি খুঁজছেন একটু বাড়তি শক্তি? তাহলে শুনে নিন এক মিনিটে Royal Honey এর রাজকীয় কথা!" Royal Honey শুধু রাজাদের জন্য না বরং আপনার ভেতরের রাজাকে জাগিয়ে তোলার জন্য!
+        বিশেষ সময়ের জন্য কি খুঁজছেন একটু বাড়তি শক্তি? তাহলে শুনে নিন এক মিনিটে Royal Honey এর রাজকীয় কথা!" Royal Honey
+        শুধু রাজাদের জন্য না বরং আপনার ভেতরের রাজাকে জাগিয়ে তোলার জন্য!
     </p>
 </section>
 
@@ -89,7 +91,8 @@ get_header('custom');
             </div>
             <div class="product-image-container">
                 <div class="product-image" style="background: #D4AF37; padding: 20px; border-radius: 10px;">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/royal-honey.webp" width="100%" height="auto" alt="Royal Honey">
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/royal-honey.webp" width="100%"
+                        height="auto" alt="Royal Honey">
                 </div>
             </div>
         </div>
@@ -131,9 +134,11 @@ get_header('custom');
         <p class="benefits-subtitle">প্রতিটা রাত মধুময় করে তুলুন</p>
         <!-- Video Thumbnail (Image) Section -->
         <div class="youtube-thumbnail-container" id="youtube-thumbnail-container">
-            <img id="youtube-thumbnail" src="<?php echo get_template_directory_uri(); ?>/assets/images/landing.webp" alt="YouTube Video Thumbnail" />
+            <img id="youtube-thumbnail" src="<?php echo get_template_directory_uri(); ?>/assets/images/landing.webp"
+                alt="YouTube Video Thumbnail" />
             <div class="play-button">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/play-button.webp" alt="Play YouTube Video">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/play-button.webp"
+                    alt="Play YouTube Video">
             </div>
         </div>
 
@@ -141,7 +146,9 @@ get_header('custom');
         <div id="video-modal" class="video-modal">
             <span class="close-modal">&times;</span>
             <!-- YouTube Embed Video -->
-            <iframe id="youtube-video" width="640" height="360" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="youtube-video" width="640" height="360" frameborder="0"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
         </div>
         <a href="#dp-order-now" class="cta-btn">অর্ডার করতে চাই</a>
     </div>
@@ -180,13 +187,16 @@ get_header('custom');
 
 <section class="info-section" style="background: #f9f9f9;">
     <div class="container">
-        <h2 class="text-center mb-20" style="color: #C41E3A; font-size: clamp(20px, 4vw, 28px);">সাধারণ প্রশ্ন উত্তর</h2>
+        <h2 class="text-center mb-20" style="color: #C41E3A; font-size: clamp(20px, 4vw, 28px);">সাধারণ প্রশ্ন উত্তর
+        </h2>
         <div class="info-card">
             <ul class="info-list">
                 <li>বিস্তারিত বলুন</li>
-                <p>Royal Honey হলো প্রাকৃতিক মধুর সাথে বাছাই করা ভেষজ ও পুষ্টিকর উপাদানের সমন্বয়ে তৈরি একটি বিশেষ ফর্মুলা। এটি শরীরের প্রাকৃতিক শক্তি, সহনশীলতা ও দৈনন্দিন এনার্জি সাপোর্ট করতে সাহায্য করে।</p>
+                <p>Royal Honey হলো প্রাকৃতিক মধুর সাথে বাছাই করা ভেষজ ও পুষ্টিকর উপাদানের সমন্বয়ে তৈরি একটি বিশেষ
+                    ফর্মুলা। এটি শরীরের প্রাকৃতিক শক্তি, সহনশীলতা ও দৈনন্দিন এনার্জি সাপোর্ট করতে সাহায্য করে।</p>
                 <li>রয়াল মধু কি?</li>
-                <p>এই মধু শরীরের ভেতর থেকে শক্তি জাগিয়ে তোলে, ক্লান্তি কমাতে সহায়তা করে এবং দৈনন্দিন জীবনে ফ্রেশ ও অ্যাকটিভ থাকতে সাহায্য করে।</p>
+                <p>এই মধু শরীরের ভেতর থেকে শক্তি জাগিয়ে তোলে, ক্লান্তি কমাতে সহায়তা করে এবং দৈনন্দিন জীবনে ফ্রেশ ও
+                    অ্যাকটিভ থাকতে সাহায্য করে।</p>
                 <li>অগ্রিম টাকা দিতে হবে</li>
                 <p>না, অগ্রিম কোন টাকা দিতে হবে না</p>
                 <li>কোন প্রকার সাইড এফেক্ট হবে</li>
@@ -232,7 +242,8 @@ get_header('custom');
 <section class="order-section" id="dp-order-now">
     <div class="container">
         <?php the_content(); ?>
-        <div class="logo" style="text-align:center;">অর্ডার করতে সরাসরি কল করুন <br> <a href="tel:8809648110184">8809648110184</a></div>
+        <div class="logo" style="text-align:center;">অর্ডার করতে সরাসরি কল করুন <br> <a
+                href="tel:8809606992016">8809648110184</a></div>
     </div>
 </section>
 
@@ -250,91 +261,91 @@ get_header('custom');
 
 <?php get_footer('royal-honey'); ?>
 <script>
-	// Get the modal
-	var modal = document.getElementById("video-modal");
+    // Get the modal
+    var modal = document.getElementById("video-modal");
 
-	// Get the thumbnail image and iframe
-	var thumbnail = document.getElementById("youtube-thumbnail-container");
-	var youtubeVideo = document.getElementById("youtube-video");
+    // Get the thumbnail image and iframe
+    var thumbnail = document.getElementById("youtube-thumbnail-container");
+    var youtubeVideo = document.getElementById("youtube-video");
 
-	// Get the close button inside the modal
-	var closeBtn = document.querySelector(".close-modal");
+    // Get the close button inside the modal
+    var closeBtn = document.querySelector(".close-modal");
 
-	// The video ID from the YouTube link
-	if(document.body.classList.contains("woocommerce-order-received")) {
-		var youtubeVideoID = "5fHzViaZ64A";
-	}else{
-		var youtubeVideoID = "1tY0wI9yGZ0"; 
-	}
-	 // Replace with the actual video ID
+    // The video ID from the YouTube link
+    if (document.body.classList.contains("woocommerce-order-received")) {
+        var youtubeVideoID = "5fHzViaZ64A";
+    } else {
+        var youtubeVideoID = "1tY0wI9yGZ0";
+    }
+    // Replace with the actual video ID
 
-	// When the thumbnail is clicked, open the modal and play the video
-	thumbnail.onclick = function() {
-		modal.style.display = "flex";
-		youtubeVideo.src = "https://www.youtube.com/embed/" + youtubeVideoID + "?autoplay=1";
-	}
+    // When the thumbnail is clicked, open the modal and play the video
+    thumbnail.onclick = function () {
+        modal.style.display = "flex";
+        youtubeVideo.src = "https://www.youtube.com/embed/" + youtubeVideoID + "?autoplay=1";
+    }
 
-	// When the close button is clicked, close the modal and stop the video
-	closeBtn.onclick = function() {
-		modal.style.display = "none";
-		youtubeVideo.src = ""; // Stop the video by clearing the iframe source
-	}
+    // When the close button is clicked, close the modal and stop the video
+    closeBtn.onclick = function () {
+        modal.style.display = "none";
+        youtubeVideo.src = ""; // Stop the video by clearing the iframe source
+    }
 
-	// Close the modal if the user clicks anywhere outside the video
-	window.onclick = function(event) {
-		if (event.target == modal) {
-			modal.style.display = "none";
-			youtubeVideo.src = ""; // Stop the video by clearing the iframe source
-		}
-	}
+    // Close the modal if the user clicks anywhere outside the video
+    window.onclick = function (event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+            youtubeVideo.src = ""; // Stop the video by clearing the iframe source
+        }
+    }
 </script>
 <script>
-    (function() {
+        (function () {
 
-        const countdown = document.querySelector('.countdown');
-        if (!countdown) return;
+            const countdown = document.querySelector('.countdown');
+            if (!countdown) return;
 
-        const numbers = countdown.querySelectorAll('.number');
+            const numbers = countdown.querySelectorAll('.number');
 
-        // Read initial printed values
-        let hours = parseInt(numbers[0].textContent, 10) || 0;
-        let minutes = parseInt(numbers[1].textContent, 10) || 0;
-        let seconds = parseInt(numbers[2].textContent, 10) || 0;
+            // Read initial printed values
+            let hours = parseInt(numbers[0].textContent, 10) || 0;
+            let minutes = parseInt(numbers[1].textContent, 10) || 0;
+            let seconds = parseInt(numbers[2].textContent, 10) || 0;
 
-        function updateUI() {
-            numbers[0].textContent = hours;
-            numbers[1].textContent = minutes.toString().padStart(2, '0');
-            numbers[2].textContent = seconds.toString().padStart(2, '0');
-        }
-
-        function countdownTick() {
-
-            if (hours === 0 && minutes === 0 && seconds === 0) {
-                clearInterval(timer);
-                return;
+            function updateUI() {
+                numbers[0].textContent = hours;
+                numbers[1].textContent = minutes.toString().padStart(2, '0');
+                numbers[2].textContent = seconds.toString().padStart(2, '0');
             }
 
-            if (seconds > 0) {
-                seconds--;
-            } else {
-                seconds = 59;
+            function countdownTick() {
 
-                if (minutes > 0) {
-                    minutes--;
+                if (hours === 0 && minutes === 0 && seconds === 0) {
+                    clearInterval(timer);
+                    return;
+                }
+
+                if (seconds > 0) {
+                    seconds--;
                 } else {
-                    minutes = 59;
+                    seconds = 59;
 
-                    if (hours > 0) {
-                        hours--;
+                    if (minutes > 0) {
+                        minutes--;
+                    } else {
+                        minutes = 59;
+
+                        if (hours > 0) {
+                            hours--;
+                        }
                     }
                 }
+
+                updateUI();
             }
 
-            updateUI();
-        }
+            updateUI(); // initial render
+            const timer = setInterval(countdownTick, 1000);
 
-        updateUI(); // initial render
-        const timer = setInterval(countdownTick, 1000);
-
-    })();
+        })();
 </script>
