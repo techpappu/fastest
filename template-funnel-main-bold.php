@@ -50,7 +50,7 @@ get_header('custom');
             <a href="#dp-order-now" class="cta-btn hero-first-view__cta">অর্ডার করতে চাই</a>
         </div>
 
-        <a class="call-notice call-notice--order" href="tel:8809648110184" aria-label="অর্ডার করতে কল করুন">
+        <a class="call-notice call-notice--order" href="tel:8809606992016" aria-label="অর্ডার করতে কল করুন">
             <span class="call-notice__icon" aria-hidden="true">☎</span>
             <div>
                 <strong>অর্ডার করতে সরাসরি কল করুন</strong>
@@ -440,7 +440,7 @@ $bold_gallery_images = array(
     <div class="container">
 
         <?php the_content(); ?>
-        <a class="call-notice call-notice--order" href="tel:8809648110184" aria-label="অর্ডার করতে কল করুন">
+        <a class="call-notice call-notice--order" href="tel:8809606992016" aria-label="অর্ডার করতে কল করুন">
             <span class="call-notice__icon" aria-hidden="true">☎</span>
             <div>
                 <strong>অর্ডার করতে সরাসরি কল করুন</strong>

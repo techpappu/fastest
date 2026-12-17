@@ -18,23 +18,22 @@ get_header('custom');
 
 <section class="hero">
     <div class="hero-content">
-        <div class="logo"><a href="tel:8809648110184">8809648110184</a></div>
+        <div class="logo"><a href="tel:8809606992016">8809648110184</a></div>
         <a href="#dp-order-now" class="cta-btn" style="background: #e44708;color: white;">অর্ডার করতে চাই</a><br><br>
         <div class="product-badge">NATURAL MIXED HONEY</div>
         <h1 class="hero-title" style="margin: 0;">ন্যাচারাল মিক্সড মধু</h1>
         <div class="product-image" style="background: #e44708; padding: 5px; border-radius: 10px; max-width:350px;">
 
-            <?php if (has_post_thumbnail()) : ?>
+            <?php if (has_post_thumbnail()): ?>
                 <?php
                 the_post_thumbnail('full', [
                     'style' => 'width:100%; height:auto; border-radius:5px;',
-                    'alt'   => get_the_title()
+                    'alt' => get_the_title()
                 ]);
                 ?>
-            <?php else : ?>
+            <?php else: ?>
                 <img src="<?php echo get_template_directory_uri(); ?>/assets/images/imgi_8_poster-9-y.webp"
-                    style="width:100%; height:auto; border-radius:5px;"
-                    alt="Royal Honey">
+                    style="width:100%; height:auto; border-radius:5px;" alt="Royal Honey">
             <?php endif; ?>
 
         </div>
@@ -67,7 +66,8 @@ get_header('custom');
             echo '</div>';
         }
         ?>
-        <div class="logo" style="text-align:center;">অর্ডার করতে সরাসরি কল করুন <br> <a href="tel:8809648110184">8809648110184</a></div>
+        <div class="logo" style="text-align:center;">অর্ডার করতে সরাসরি কল করুন <br> <a
+                href="tel:8809606992016">8809648110184</a></div>
     </div>
 
 </section>
@@ -87,7 +87,7 @@ get_header('custom');
 <?php get_footer(); ?>
 
 <script>
-    (function() {
+    (function () {
 
         const countdown = document.querySelector('.countdown');
         if (!countdown) return;

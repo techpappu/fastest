@@ -174,7 +174,7 @@ get_header('custom');
 <section class="hero">
 
     <div class="hero-content">
-        <a style="margin-top: 0px;" class="call-notice call-notice--order" href="tel:8809648110184"
+        <a style="margin-top: 0px;" class="call-notice call-notice--order" href="tel:8809606992016"
             aria-label="অর্ডার করতে কল করুন">
             <span class="call-notice__icon" aria-hidden="true">☎</span>
             <div>
@@ -197,7 +197,7 @@ get_header('custom');
 <section class="order-section" id="dp-order-now" style="padding-top:5px;">
     <div class="container">
         <?php the_content(); ?>
-        <a class="call-notice call-notice--order" href="tel:8809648110184" aria-label="অর্ডার করতে কল করুন">
+        <a class="call-notice call-notice--order" href="tel:8809606992016" aria-label="অর্ডার করতে কল করুন">
             <span class="call-notice__icon" aria-hidden="true">☎</span>
             <div>
                 <strong>অর্ডার করতে সরাসরি কল করুন</strong>
